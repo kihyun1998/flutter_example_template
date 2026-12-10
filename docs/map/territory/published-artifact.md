@@ -40,6 +40,15 @@ measured (ADR-0011) before merging.
 nobody built is distinguishable from a gate nobody thought of. It also sets a threshold for
 one of them: automation waits for a second occurrence rather than a first scare.
 
+**A release is a tag push.** Pushing `v<version>` runs `.github/workflows/publish.yml`, which
+calls `dart-lang/setup-dart`'s reusable publish workflow (`@v1`) in the GitHub environment
+`pub.dev`. pub.dev accepts it only because the package's Admin tab names this repository, the
+tag pattern `v{{version}}` and that environment, and it accepts automated publishing only from
+a tag push. So the tag goes on the commit to publish, and a hand `pub publish` before the tag
+makes the tag's run fail on a version that already exists. The workflow runs `pub publish
+--dry-run` before it publishes (dart.dev's *Automated publishing* page, read 2026-12-10; the
+workflow's source at `v1`).
+
 **The screenshots are captures, not drawings**, produced by `tool/shots.mjs` against a real
 headless browser — which is why the trap in
 [a guard reads the destination](../invariant/guard-reads-the-destination.md) reached pub.dev.
@@ -49,6 +58,7 @@ headless browser — which is why the trap in
 `tool/screenshots.sh` — the capture entry point
 `test/portable_seam_test.dart` — the import allow-list that enforces the dependency posture
 `.github/dependabot.yml` — the update cadence and how far a constraint may move
+`.github/workflows/publish.yml` — publishes on a `v<version>` tag
 
 ## Reference behaviour
 **None.**
